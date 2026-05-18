@@ -1,0 +1,132 @@
+/* =============================================
+Tropical Palette — CSS Variables
+============================================= */
+:root {
+--teal-100:     #cefdfd;
+--teal-600:     #06c3c6;
+--teal-700:     #059294;
+--teal-800:     #036163;
+
+--celadon-50:   #eff6ef;
+--celadon-200:  #bfd9bf;
+--celadon-500:  #5ea15e;
+--celadon-600:  #4b814b;
+--celadon-700:  #396039;
+
+--sand-50:      #f8f1ed;
+--sand-200:     #e1c7b7;
+--sand-400:     #c48f6e;
+--sand-600:     #915c3b;
+--sand-900:     #24170f;
+
+--paprika-100:  #f8ded3;
+--paprika-500:  #da5825;
+--paprika-600:  #ae471e;
+
+--tomato-100:   #f6dad5;
+--tomato-500:   #d0472f;
+}
+
+/* =============================================
+Task Card
+============================================= */
+.task-card {
+transition: all 0.3s ease;
+animation: slideIn 0.5s ease forwards;
+border-radius: 14px;
+padding: 14px 16px;
+font-weight: 300;
+font-size: medium;
+border-left: 4px solid var(--teal-600) !important;
+}
+
+.task-card:hover {
+transform: translateX(3px);
+box-shadow: 0 3px 14px rgba(6, 195, 198, 0.13);
+}
+
+.task-card.task-done {
+border-left-color: var(--celadon-500) !important;
+opacity: 0.78;
+}
+
+@keyframes slideIn {
+from {
+    opacity: 0;
+    transform: translateX(-20px);
+}
+to {
+    opacity: 1;
+    transform: translateX(0);
+}
+}
+
+/* =============================================
+Done State
+============================================= */
+.task-done .task-text {
+text-decoration: line-through;
+opacity: 0.5;
+}
+
+/* =============================================
+Remove Animation
+============================================= */
+.task-removing {
+animation: slideOut 0.3s ease forwards;
+}
+
+@keyframes slideOut {
+to {
+    opacity: 0;
+    transform: translateX(20px);
+    max-height: 0;
+    margin: 0;
+    padding: 0;
+}
+}
+
+/* =============================================
+Empty State
+============================================= */
+#emptyState {
+display: none;
+}
+#emptyState.visible {
+display: flex;
+}
+
+/* =============================================
+Filter Button Active State
+============================================= */
+.filter-btn.active {
+background-color: var(--celadon-600) !important;
+color: #ffffff !important;
+border-color: var(--celadon-600) !important;
+}
+
+/* =============================================
+Edit Input
+============================================= */
+.edit-input {
+flex: 1;
+background: #ffffff;
+border: 1.5px solid var(--teal-600);
+border-radius: 8px;
+padding: 4px 10px;
+font-size: 14px;
+color: var(--sand-900);
+outline: none;
+}
+
+/* =============================================
+Counter Pop Animation
+============================================= */
+@keyframes pop {
+0%   { transform: scale(1); }
+50%  { transform: scale(1.15); }
+100% { transform: scale(1); }
+}
+.pop {
+animation: pop 0.35s ease;
+}

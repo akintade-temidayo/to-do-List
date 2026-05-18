@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TO-DO LIST</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    />
+    <link rel="stylesheet" href="./to-do-list.css">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>   
+</head>
+<body id="body" class="bg-[#f8f1ed] md:mx-3">
+
+    <!-- header -->
+    <div class="flex justify-between items-center p-2 md:p-4">
+        <div class="flex justify-center items-center justify-center gap-2">
+            <i class="fa-regular fa-circle-user text text-[#059294] text-[40px]"></i>
+            <div>
+                <h2 class="text text-sm text-[#915c3b]">
+                    Hello!!
+                </h2>
+                <p id="userName" class="text text-[20px] font-bold text-[#24170f]">
+                    ....
+                </p>
+            </div>
+        </div>
+
+        <!-- date and time -->
+        <div class="flex items-center bg-[#cefdfd] backdrop-blur-md tracking-widest rounded-2xl shadow-sm px-4 py-2 border border-[#06c3c6] hover:scale-110 hover:shadow-md duration-500 transition">
+            <p id="todayDate" class="font-semibold text-[#036163] text-sm">
+                Today's Date
+            </p>
+        </div>
+
+    </div>
+
+
+    <!-- TITLE -->
+    <div class="px-4 py-5 items-center justify-center max-w-3xl mx-auto">
+        <h2 class="text text-5xl text-center font-bold text-[#24170f]" >
+            Let's Plan Your Day
+        </h2>
+        <p class="text text-[#915c3b] text-sm mt-1 font-light text-center">
+            Stay on top of what matters.
+        </p>
+    </div>
+
+    <!-- live counter -->
+    <div class="flex flex-col p-5 md:mx-[3rem] mb-5">
+
+        <!-- active and done counter -->
+        <div class="counter1 flex gap-2 mb-2">
+            <!-- active counter -->
+            <div class="counter-box flex-1 bg-white border border-[#bfd9bf] rounded-2xl px-4 py-3 text-center shadow-md">
+                <p class="counter-label text-[#915c3b] text-xs uppercase tracking-widest mb-2">
+                    Active
+                </p>
+                <p id="activeCount" class="counts text-5xl font-bold text-[#059294] heading">
+                    0
+                </p>
+            </div>
+            <!-- done counter -->
+            <div class="flex-1 bg-white border border-[#bfd9bf] rounded-2xl px-4 py-3 text-center shadow-md">
+                <p class="counter-label text-[#915c3b] text-xs uppercase tracking-widest mb-2">
+                    Done
+                </p>
+                <p id="doneCount" class="counts text-5xl font-bold text-[#059294] heading">
+                    0
+                </p>
+            </div>
+        </div>
+
+        <!-- total count -->
+        <div class="counter1 flex-1 bg-white border border-[#bfd9bf] rounded-2xl px-4 py-3 text-center shadow-md">
+            <p class="counter-label text-[#915c3b] text-xs uppercase tracking-widest mb-2">
+                Total
+            </p>
+            <p id="totalCount" class="counts text-5xl font-bold text-[#059294] heading">
+                0
+            </p>
+        </div>
+
+    </div>
+
+    <!-- input/add -->
+    <div class="flex gap-1 mb-5 p-4">
+
+        <input type="text" placeholder="What's at the top of your to-do list today?"
+        id="taskInput" class="shadow-md flex-1 bg-white border border-[#bfd9bf] py-3 px-4 text-[#24170f] placeholder-[#c48f6e] rounded-l-2xl outline-none hover:shadow-lg hover:border-[#06c3c6] hover:border-2 duration-500 transition-all">
+
+        <button onclick="addTask()" id="add" class="shadow-sm bg-[#da5825] text-white border border-[#da5825] font-bold px-5 py-3 rounded-r-2xl hover:bg-[#ae471e] hover:border-[#ae471e] transition-all duration-500 text-sm">
+            + Add
+        </button>
+
+    </div>
+
+    <!-- filter part -->
+    <div class="flex mb-6 p-4 justify-between">
+        <div class="flex justify-between gap-2">
+            <button onclick="filterTasks('all')"  class="filter-btn active bg-white text-sm px-4 py-1 rounded-full border border-[#bfd9bf] text-[#396039] hover:scale-105 hover:shadow-md transition-all duration-500 shadow-sm">
+                All
+            </button>
+            <button onclick="filterTasks('active')" class="filter-btn bg-white text-sm px-4 py-1 rounded-full border border-[#bfd9bf] text-[#396039] hover:scale-105 hover:shadow-md transition-all duration-500 shadow-sm">
+                Active
+            </button>
+            <button onclick="filterTasks('done')" class="filter-btn bg-white text-sm px-4 py-1 rounded-full border border-[#bfd9bf] text-[#396039] hover:scale-105 hover:shadow-md transition-all duration-500 shadow-sm">
+                Done
+            </button>
+        </div>
+    </div>
+
+    <!-- tasks -->
+    <div id="taskList" class="w-full md:w-[80%] space-y-2 p-3 max-h-[550px] bg-white border border-[#bfd9bf] rounded-2xl shadow-sm mx-auto overflow-y-auto 
+    [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
+
+        <!-- when the tasklist is empty -->
+        <div id="emptyState" class="flex-col items-center justify-center py-16 text-center">
+            <i class="fa-solid fa-clipboard-list text-[30px] text-[#059294]"></i>
+            <p class="text-[#915c3b] text-md">
+                No task Yet. <br>
+                Add one to get started 
+            </p>
+        </div>
+
+    </div>
+
+    <footer class="mt-10 p-4 flex items-center justify-center text-center">
+        <div id="hr" class="flex-grow border border-[#e1c7b7] w-[50%] rounded-full"></div>
+        <p class="text text-sm font-medium text-[#915c3b]">
+            Stay on top of what matters.
+        </p>
+        <div id="hr" class="flex-grow border border-[#e1c7b7] w-[50%] rounded-full"></div>
+    </footer>
+
+    <script src="./to-do-list.js"></script>
+</body>
+</html>

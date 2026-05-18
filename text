@@ -1,0 +1,29 @@
+/* body, #taskList, #taskInput, .counter-box, .filter-btn {
+    transition: all 0.3s ease;
+    animation: slideIn 2s ease-out backwards;
+} */
+
+/* .counter1{
+    transition: all 0.3s ease;
+    animation: slideIn 2s ease forwards;
+}
+
+.counter-label{
+    transition: all 0.3s ease;
+    animation: slideIn 0.35s ease forwards;
+}
+
+#counts{
+    transition: all 0.3s ease;
+    animation: slideIn 0.35s ease forwards;
+}
+
+#taskInput{
+    transition: all 0.3s ease;
+    animation: slideIn 1s ease forwards;
+}
+
+#add{
+    transition: all 0.3s ease;
+    animation: slideIn 2s ease-out backwards;
+} */
